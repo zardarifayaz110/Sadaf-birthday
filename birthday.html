@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sadaf 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            animation: float 15s infinite linear;
+            bottom: -100px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* NEW: Pulsing Glow Animation */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(214, 51, 132, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(214, 51, 132, 0.8), 0 0 60px rgba(255, 105, 180, 0.4);
+            }
+        }
+
+        /* NEW: Shimmer Text Effect */
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        /* NEW: Floating Animation */
+        @keyframes gentle-float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* NEW: Rotate & Scale */
+        @keyframes rotate-scale {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        /* NEW: Typewriter Cursor */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* NEW: Gradient Shift */
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .birthday-cake {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite, rotate-scale 8s infinite linear;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            background: linear-gradient(45deg, #d63384, #ff1493, #ff69b4, #d63384);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 5s ease infinite, gentle-float 3s ease-in-out infinite;
+            text-shadow: none;
+            margin-bottom: 10px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #c2185b;
+            font-weight: 400;
+            animation: fadeIn 2s ease 0.5s both;
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(214, 51, 132, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        .music-control.playing {
+            animation: pulse-glow 1s infinite, rotate-scale 3s infinite linear;
+        }
+
+        .music-icon {
+            font-size: 24px;
+            color: #d63384;
+        }
+
+        /* Photo Gallery Section */
+        .photo-section {
+            width: 100%;
+            margin: 40px 0;
+            animation: fadeIn 2s ease;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.2);
+            transform: rotate(-2deg);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: gentle-float 4s ease-in-out infinite;
+        }
+
+        .photo-card:nth-child(even) {
+            transform: rotate(2deg);
+            animation-delay: 0.5s;
+        }
+
+        .photo-card:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .photo-card:hover {
+            transform: rotate(0deg) scale(1.05) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(214, 51, 132, 0.4);
+            z-index: 10;
+        }
+
+        /* NEW: Photo Shine Effect */
+        .photo-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.3) 50%,
+                rgba(255,255,255,0) 100%
+            );
+            transform: rotate(30deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+
+        .photo-card:hover::after {
+            animation: shine 0.6s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) rotate(30deg); opacity: 0; }
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #ffcdd2, #f8bbd9);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d63384;
+            font-size: 60px;
+            border: 3px dashed #f06292;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-card p {
+            text-align: center;
+            margin-top: 10px;
+            color: #880e4f;
+            font-style: italic;
+        }
+
+        /* Love Letter Section */
+        .letter-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(194, 24, 91, 0.15);
+            margin: 40px 0;
+            position: relative;
+            animation: fadeInUp 2s ease;
+            border: 2px solid rgba(255, 182, 193, 0.5);
+            animation: fadeInUp 2s ease, pulse-glow 4s infinite;
+        }
+
+        .letter-section::before {
+            content: '💌';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            background: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            animation: gentle-float 2s ease-in-out infinite;
+        }
+
+        .letter-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 20px;
+            background: linear-gradient(45deg, #d63384, #ff1493, #d63384);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* NEW: Typewriter Effect Container */
+        .typewriter-container {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #4a4a4a;
+            text-align: justify;
+        }
+
+        .typewriter-text {
+            border-right: 3px solid #d63384;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        .love-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #4a4a4a;
+            text-align: justify;
+        }
+
+        .love-letter::first-letter {
+            font-size: 3rem;
+            color: #d63384;
+            float: left;
+            line-height: 1;
+            padding-right: 15px;
+            font-family: 'Great Vibes', cursive;
+            animation: rotate-scale 4s infinite ease-in-out;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd1dc 0%, #ffd1dc 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 88%;
+            color: #c2185b;
+            font-weight: 600;
+            padding: 0 4px;
+            transition: all 0.3s ease;
+        }
+
+        .highlight:hover {
+            background-size: 100% 100%;
+            color: white;
+            border-radius: 4px;
+        }
+
+        /* Interactive Button */
+        .surprise-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a6f, #ff6b6b);
+            background-size: 200% auto;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(238, 90, 111, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(238, 90, 111, 0.6);
+        }
+
+        .surprise-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* NEW: Button Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple-animation 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Hidden Message */
+        .hidden-message {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe0e6 100%);
+            border-radius: 20px;
+            border-left: 5px solid #d63384;
+            animation: slideIn 0.5s ease, pulse-glow 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hidden-message h3 {
+            color: #d63384;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            animation: gentle-float 3s ease-in-out infinite;
+        }
+
+        /* NEW: Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #880e4f;
+            font-size: 1.1rem;
+            animation: fadeIn 2.5s ease;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-top: 10px;
+            animation: gentle-float 4s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        /* Sparkle Effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+            box-shadow: 0 0 10px white;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* NEW: Floating Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: float-up 10s infinite linear;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .letter-section { padding: 30px; }
+            .love-letter { font-size: 1rem; }
+            .photo-grid { grid-template-columns: 1fr; }
+            .music-control { top: 10px; right: 10px; padding: 10px; }
+        }
+
+        /* NEW: Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <!-- Using a romantic instrumental URL - replace with your own if needed -->
+        <source src="lix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        <!-- Fallback for browsers that don't support the first source -->
+        <source src="n.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-11454.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Control Button -->
+    <div class="music-control" id="musicBtn" onclick="toggleMusic()">
+        <span class="music-icon" id="musicIcon">🎵</span>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="birthday-cake">🎂</div>
+            <h1>Happy Birthday Sadaf</h1>
+            <p class="subtitle">To the most beautiful soul in my universe</p>
+        </div>
+
+        <!-- Photo Gallery Section -->
+        <div class="photo-section reveal">
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <img src="IMG_20260205_222047.jpg" style="width:100%; height:250px; object-fit:cover; border-radius:15px;"> 
+                    <p>Noor Of My Eye</p>
+                </div>
+                <div class="photo-card">
+                    <img src="IMG_20260205_221944.jpg" style="width:100%; height:250px; object-fit:cover; border-radius:15px;"> 
+                    <p>A special memory together</p>
+                </div>
+                <div class="photo-card">
+                    <img src="IMG_20260201_020930_498.jpg" style="width:100%; height:250px; object-fit:cover; border-radius:15px;"> 
+                    <p>My Love</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Love Letter Section -->
+        <div class="letter-section reveal">
+            <h2 class="letter-title">My Dearest Sadaf</h2>
+            <div class="love-letter" id="loveLetter">
+                <p>
+                    As the sun rises on this extraordinary day, my heart overflows with gratitude for your existence. <span class="highlight">Happy Birthday, my love.</span> From the moment you entered my life, you painted my world with colors I never knew existed—shades of joy, warmth, and an love so profound it takes my breath away.
+                </p>
+                <p style="margin-top: 20px;">
+                    Your laughter is the melody that plays in my mind long after the moment has passed. Your eyes hold galaxies that I could explore for eternity and never grow tired. Every day with you feels like unwrapping the most precious gift, and today, on your birthday, I want you to know that <span class="highlight">you are my greatest treasure</span>.
+                </p>
+                <p style="margin-top: 20px;">
+                    Through every sunrise and sunset, my love for you grows deeper, stronger, and more unshakable. You are not just my girlfriend—you are my best friend, my confidante, my dream come true, and the beautiful future I pray for every single night. May this year bring you as much happiness as you have brought into my life, and may every wish you make today bloom into reality.
+                </p>
+                <p style="margin-top: 20px; text-align: center; font-style: italic; color: #c2185b; font-weight: 600;">
+                    I love you more than words could ever capture, more than time could ever measure.<br>
+                    Forever Yours.
+                </p>
+            </div>
+        </div>
+
+        <!-- Interactive Surprise Button -->
+        <button class="surprise-btn" onclick="revealMessage(event)">💝 Click for a Surprise 💝</button>
+        
+        <divbutton>
+        
+        <div
